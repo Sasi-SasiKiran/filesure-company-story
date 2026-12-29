@@ -787,18 +787,19 @@
       return;
     }
 
-    const width = 720;
-    const height = 320;
+    const narrow = (container.clientWidth || 720) < 520;
+    const width = narrow ? 380 : 720;
+    const height = narrow ? 400 : 320;
 
-    const left = 58;
-    const right = 14;
+    const left = narrow ? 44 : 58;
+    const right = narrow ? 8 : 14;
     const plotWidth = width - left - right;
 
-    const revenueTop = 30;
-    const revenueHeight = 105;
+    const revenueTop = 26;
+    const revenueHeight = narrow ? 140 : 105;
 
-    const profitTop = 177;
-    const profitHeight = 78;
+    const profitTop = narrow ? 214 : 177;
+    const profitHeight = narrow ? 118 : 78;
 
     const axisLabelWidth = 42;
     const slotCount = 9;
@@ -869,8 +870,9 @@
     );
 
     const profitPadding = profitRange * 0.08;
-    const profitMin = profitMinimum - profitPadding;
-    const profitMax = profitMaximum + profitPadding;
+    const profitStep = profitRange > 400 ? 200 : profitRange > 200 ? 100 : profitRange > 80 ? 40 : 25;
+    const profitMin = Math.floor((profitMinimum - profitPadding) / profitStep) * profitStep;
+    const profitMax = Math.ceil((profitMaximum + profitPadding) / profitStep) * profitStep;
 
     const revenueY = (value) => {
       return revenueTop + revenueHeight -
@@ -987,7 +989,7 @@
     addText(
       svg,
       left,
-      162,
+      narrow ? 206 : 162,
       "Profit and loss, ₹ lakh",
       {
         fill: "#192839",
@@ -1022,8 +1024,9 @@
 
     const profitTicks = [
       profitMin,
-      profitMin + (profitMax - profitMin) / 3,
-      profitMin + (2 * (profitMax - profitMin)) / 3,
+      profitMin + (profitMax - profitMin) / 4,
+      profitMin + (2 * (profitMax - profitMin)) / 4,
+      profitMin + (3 * (profitMax - profitMin)) / 4,
       profitMax
     ];
 
@@ -1264,12 +1267,12 @@
       addText(
         svg,
         xCenter(index),
-        294,
-        `FY ${row.year.slice(2)}`,
+        narrow ? 372 : 294,
+        narrow ? row.year.slice(2) : `FY ${row.year.slice(2)}`,
         {
           "text-anchor": "middle",
           fill: "#545454",
-          "font-size": 10
+          "font-size": narrow ? 9 : 10
         }
       );
     });
