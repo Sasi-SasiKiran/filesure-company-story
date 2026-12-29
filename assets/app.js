@@ -653,6 +653,14 @@
     if (status) {
       status.textContent = "Record supplied";
     }
+
+    const inc = $(".company-inc");
+
+    if (inc) {
+      inc.textContent = incorporation
+        ? `Incorporated ${incorporation.dateDisplay}`
+        : "No incorporation filing in this file";
+    }
   };
 
   const buildVerdict = (records, accounts, chartData) => {
