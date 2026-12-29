@@ -887,3 +887,76 @@ h3 {
     forced-color-adjust: auto;
   }
 }
+
+/* Phone: the filing register becomes one card per filing, no sideways scrolling. */
+@media (max-width: 640px) {
+  .table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .filing-table {
+    min-width: 0;
+    font-size: 12px;
+    background: transparent;
+  }
+
+  .filing-table caption {
+    display: block;
+    width: 100%;
+    padding: 0 0 10px;
+    font-size: 12px;
+  }
+
+  .filing-table thead {
+    display: none;
+  }
+
+  .filing-table,
+  .filing-table tbody,
+  .filing-table tr,
+  .filing-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .filing-table tr {
+    margin-bottom: 10px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+  }
+
+  .filing-table tbody tr:nth-child(even) {
+    background: white;
+  }
+
+  .filing-table td {
+    display: block;
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .filing-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 1px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .filing-table td.filing-id {
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  .filing-table .register-loading {
+    padding: 12px 0;
+    text-align: left;
+  }
+}
