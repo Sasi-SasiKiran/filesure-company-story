@@ -1957,8 +1957,13 @@
     return "Original record retained without additional interpretation.";
   };
 
-  const makeCell = (row, value, className) => {
+  const makeCell = (row, value, className, label) => {
     const cell = create("td", className || "", value);
+
+    if (label) {
+      cell.dataset.label = label;
+    }
+
     row.appendChild(cell);
     return cell;
   };
@@ -1991,14 +1996,22 @@
     filtered.forEach((record) => {
       const row = document.createElement("tr");
 
-      makeCell(row, escapeText(record.id));
-      makeCell(row, escapeText(record.form));
-      makeCell(row, record.dateDisplay);
-      makeCell(row, getFinancialYear(record));
-      makeCell(row, describeOriginalValue(record));
-      makeCell(row, describeOriginalUnit(record));
-      makeCell(row, describeNormalisedValue(record));
-      makeCell(row, describeTreatment(record, records));
+      makeCell(row, escapeText(record.id), "filing-id", "Filing");
+      makeCell(row, escapeText(record.form), "", "Form");
+      makeCell(row, record.dateDisplay, "", "Filed");
+      makeCell(row, getFinancialYear(record), "", "Financial year");
+      const originalValue = describeOriginalValue(record);
+      const originalUnit = describeOriginalUnit(record);
+      const originalCombined =
+        originalUnit &&
+        !/^not applicable$/i.test(String(originalUnit).trim()) &&
+        !String(originalValue).toLowerCase().includes(String(originalUnit).toLowerCase())
+          ? originalValue + " " + originalUnit
+          : originalValue;
+
+      makeCell(row, originalCombined, "", "Original value");
+      makeCell(row, describeNormalisedValue(record), "numeric", "Normalised");
+      makeCell(row, describeTreatment(record, records), "table-treatment", "Treatment");
 
       body.appendChild(row);
     });
@@ -2015,7 +2028,7 @@
       const row = document.createElement("tr");
       const cell = document.createElement("td");
 
-      cell.colSpan = 8;
+      cell.colSpan = 7;
       cell.textContent = "No filings match your search.";
       row.appendChild(cell);
       body.appendChild(row);
