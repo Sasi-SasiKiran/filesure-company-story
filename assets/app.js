@@ -106,7 +106,10 @@
       return "Not available";
     }
 
-    return `₹${formatNumber(value, decimals)} L`;
+    const negative = value < 0;
+    const body = formatNumber(Math.abs(value), decimals);
+
+    return negative ? `-₹${body} L` : `₹${body} L`;
   };
 
   const formatMoneyCrore = (value) => {
@@ -114,7 +117,10 @@
       return "Not available";
     }
 
-    return `₹${formatNumber(value / 100, 2)} Cr`;
+    const negative = value < 0;
+    const body = formatNumber(Math.abs(value) / 100, 2);
+
+    return negative ? `-₹${body} Cr` : `₹${body} Cr`;
   };
 
   const formatDate = (date) => {
@@ -707,7 +713,7 @@
           ? null
           : ((after.revenue - before.revenue) / Math.abs(before.revenue)) * 100;
 
-        secondSentence = `A ${formatMoneyLakh(allotment.raisedLakh)} share allotment in ${allotment.dateDisplay} precedes the recorded revenue increase from ${formatMoneyLakh(before.revenue)} to ${formatMoneyLakh(after.revenue)}; timing alone does not prove the allotment caused it.`;
+        secondSentence = `A ${formatMoneyLakh(allotment.raisedLakh)} share allotment on ${allotment.dateDisplay} precedes the recorded revenue increase from ${formatMoneyLakh(before.revenue)} to ${formatMoneyLakh(after.revenue)}; timing alone does not prove the allotment caused it.`;
       } else {
         secondSentence = `The register records a share allotment of ${formatMoneyLakh(allotment.raisedLakh)} on ${allotment.dateDisplay}, but the supplied records do not establish its effect on later performance.`;
       }
@@ -1718,7 +1724,9 @@
     if (dateVariants.length) {
       findings.push({
         title: "Date formats have been normalised",
-        evidence: `${dateVariants.length} filing date(s) use DD/MM/YYYY rather than ISO format.`,
+        evidence: dateVariants.length === 1
+          ? "1 filing date uses DD/MM/YYYY rather than ISO format."
+          : `${dateVariants.length} filing dates use DD/MM/YYYY rather than ISO format.`,
         treatment: "Dates are parsed as DD/MM/YYYY and displayed in a consistent format. The original date string remains visible in the register.",
         severity: "info"
       });
@@ -1835,7 +1843,7 @@
     }
 
     if (record.shares !== undefined) return "Shares";
-    if (record.shareholders !== undefined) return "Count";
+    if (record.shareholders !== undefined) return "shareholders";
 
     return "Not applicable";
   };
