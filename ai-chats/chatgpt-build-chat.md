@@ -6,7 +6,9 @@ share link. Nothing in the conversation has been rewritten. Code that appears in
 the conversation appears exactly as it was produced and pasted, and the prompts are
 the ones I actually sent.
 
-Share link: (see ai-chats/README.md)
+The chat is the ChatGPT conversation titled "Data Analysis Strategy". This file is the
+conversation text exported from the page: my prompts, the replies, and the code exactly
+as it appeared, in order.
 
 ---
 
